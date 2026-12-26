@@ -4,7 +4,7 @@
 // "role" is the line under the project's name; "text" is an optional description;
 // "facts" are the project's details, each [label, value].
 // A project with an empty "photos" list shows its text only.
-const ROLE = "ניהול הביצוע מטעם הקבלן: יוני הלר";
+const ROLE = "ניהול הפרויקט מטעם הקבלן: יוני הלר";
 const BOTON = ["קבלן", 'א. בוטון עבודות עפר, כבישים ופיתוח בע"מ'];
 const BARAZANI = ["קבלן", 'י.ד ברזאני בע"מ'];
 const HOUSING = ["מימון", "משרד הבינוי והשיכון"];
@@ -63,7 +63,7 @@ const sites = [
     facts: [BARAZANI, ["מזמין", "חברת מוריה"]],
     photos: [] },
   { name: "עוטף עזה", folder: "images/otef-aza/",
-    role: "ניהול הפרויקט מטעם הקבלן: יוני הלר",
+    role: ROLE,
     text: "עבודות שיקום בעוטף עזה.",
     facts: [["מזמין", "החטיבה להתיישבות"], ["שנים", "2017–2019"]],
     photos: [] }
