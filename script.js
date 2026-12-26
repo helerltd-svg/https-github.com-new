@@ -65,7 +65,7 @@ const sites = [
   { name: "עוטף עזה", folder: "images/otef-aza/",
     role: ROLE,
     text: "עבודות שיקום בעוטף עזה.",
-    facts: [BARAZANI, ["מזמין", "החטיבה להתיישבות"], ["שנים", "2017–2019"]],
+    facts: [BARAZANI, ["מזמין", "החטיבה להתיישבות"]],
     photos: [] }
 ];
 
