@@ -1,20 +1,28 @@
 // Projects gallery, one group per site. Each photo is [file, caption].
 // Every photo has two files in the site's folder: <file>.webp (up to 1600px, shown
 // when enlarged) and <file>-s.webp (up to 720px, shown in the gallery).
-// "role" is the line under the project's name; "text" is an optional description.
+// "role" is the line under the project's name; "text" is an optional description;
+// "facts" are the project's details, each [label, value].
 // A project with an empty "photos" list shows its text only.
-const BOTON = 'ניהול הפרויקט: יוני הלר, עם חברת א. בוטון עבודות עפר, כבישים ופיתוח בע"מ';
+const ROLE = "ניהול הביצוע מטעם הקבלן: יוני הלר";
+const BOTON = ["קבלן", 'א. בוטון עבודות עפר, כבישים ופיתוח בע"מ'];
+const HOUSING = ["מימון", "משרד הבינוי והשיכון"];
+const LAND = ["מימון", "רשות מקרקעי ישראל"];
 const sites = [
   { name: 'גני קק"ל, גני מודיעין', folder: "images/ganei-modiin/",
     role: 'ניהול הביצוע: יוני הלר',
     text: 'פרויקט בהיקף של כ-2.1 מיליון ₪ (ללא מע"מ). ניהול קבלני משנה וספקים, והתנהלות מול המזמין והפיקוח.',
+    facts: [["ניהול ומימון", 'קק"ל']],
     photos: [] },
-  { name: "מבוא מודיעים", folder: "images/mevo-modiim/", role: BOTON,
+  { name: "מבוא מודיעים", folder: "images/mevo-modiim/", role: ROLE,
+    facts: [BOTON, ["יזם", "החברה הכלכלית חבל מודיעין"], ["חברה מנהלת", 'משכ"ל'], LAND],
     photos: [
       ["mevo-modiim-2", "מתחם מגודר עם משטח בטון ושער"],
       ["mevo-modiim-6", "מהשטח, בזמן עבודות אספלט"]
     ] },
-  { name: "מבשרת ציון", folder: "images/mevaseret-zion/", role: BOTON,
+  { name: "מבשרת ציון", folder: "images/mevaseret-zion/", role: ROLE,
+    text: "שני פרויקטים.",
+    facts: [BOTON, ["חברות מנהלות", "ערים, עמק איילון"], LAND],
     photos: [
       ["mevaseret-zion-7", "סלילת אספלט בעבודת לילה"],
       ["mevaseret-zion-3", "מגרש ספורט, שבילים ומדרגות"],
@@ -23,19 +31,23 @@ const sites = [
       ["mevaseret-zion-4", "שביל, גידור ותאורה"],
       ["mevaseret-zion-2", "מדרכה מרוצפת וגדרות"]
     ] },
-  { name: "אפרת", folder: "images/efrat/", role: BOTON,
+  { name: "אפרת", folder: "images/efrat/", role: ROLE,
+    facts: [BOTON, ["חברה מנהלת", "גדיש"], HOUSING],
     photos: [
       ["efrat-3", "רחוב מרוצף באבן משתלבת"],
       ["efrat-4", "קיר אבן, שתילה וגינון"]
     ] },
   { name: "אופקים", folder: "images/ofakim/",
-    role: 'ניהול הפרויקט: יוני הלר, עם חברת י.ד ברזאני בע"מ',
+    role: ROLE,
+    facts: [["קבלן", 'י.ד ברזאני בע"מ'], ["חברה מנהלת", "CPM"], HOUSING],
     photos: [
       ["ofakim-4", "טיילת מרוצפת עם ספסלים והצללה"],
       ["ofakim-3", "שביל ריצוף לאורך השטח הציבורי"],
       ["ofakim-2", "פינת ישיבה ליד גן המשחקים"]
     ] },
-  { name: "בית שמש", folder: "images/beit-shemesh/", role: BOTON,
+  { name: "בית שמש", folder: "images/beit-shemesh/", role: ROLE,
+    text: "מספר פרויקטים בעיר.",
+    facts: [BOTON, ["חברות מנהלות", "CPM, עמק איילון"], HOUSING],
     photos: [
       ["beit-shemesh-20", "גן משחקים עם מתקנים והצללה"],
       ["beit-shemesh-8", "רחבה מרוצפת, מדרגות וקירות אבן"],
@@ -81,6 +93,20 @@ sites.forEach(site => {
     p.textContent = text;
     block.append(p);
   });
+  if (site.facts) {
+    const dl = document.createElement("dl");
+    dl.className = "site-facts";
+    site.facts.forEach(([label, value]) => {
+      const row = document.createElement("div");
+      const dt = document.createElement("dt");
+      const dd = document.createElement("dd");
+      dt.textContent = label;
+      dd.textContent = value;
+      row.append(dt, dd);
+      dl.append(row);
+    });
+    block.append(dl);
+  }
   if (site.photos.length) block.append(grid);
   gallery.appendChild(block);
 });
