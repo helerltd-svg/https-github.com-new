@@ -6,6 +6,7 @@
 // A project with an empty "photos" list shows its text only.
 const ROLE = "ניהול הביצוע מטעם הקבלן: יוני הלר";
 const BOTON = ["קבלן", 'א. בוטון עבודות עפר, כבישים ופיתוח בע"מ'];
+const BARAZANI = ["קבלן", 'י.ד ברזאני בע"מ'];
 const HOUSING = ["מימון", "משרד הבינוי והשיכון"];
 const LAND = ["מימון", "רשות מקרקעי ישראל"];
 const sites = [
@@ -39,7 +40,7 @@ const sites = [
     ] },
   { name: "אופקים", folder: "images/ofakim/",
     role: ROLE,
-    facts: [["קבלן", 'י.ד ברזאני בע"מ'], ["חברה מנהלת", "CPM"], HOUSING],
+    facts: [BARAZANI, ["חברה מנהלת", "CPM"], HOUSING],
     photos: [
       ["ofakim-4", "טיילת מרוצפת עם ספסלים והצללה"],
       ["ofakim-3", "שביל ריצוף לאורך השטח הציבורי"],
@@ -56,7 +57,15 @@ const sites = [
       ["beit-shemesh-3", "צוות בשטח בעבודות עפר"],
       ["beit-shemesh-18", "עבודות פינוי עם מחפר"],
       ["beit-shemesh-6", "יציקת בטון באתר"]
-    ] }
+    ] },
+  { name: "ירושלים", folder: "images/jerusalem/", role: ROLE,
+    text: "פרויקט רמפת הזיתים ופרויקט פיתוח ברמת שלמה.",
+    facts: [BARAZANI, ["מזמין", "חברת מוריה"]],
+    photos: [] },
+  { name: "עוטף עזה", folder: "images/otef-aza/",
+    text: "עבודות שיקום בעוטף עזה.",
+    facts: [["מזמין", "החטיבה להתיישבות"], ["שנים", "2017–2019"]],
+    photos: [] }
 ];
 
 const gallery = document.getElementById("gallery");
