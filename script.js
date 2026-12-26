@@ -1,13 +1,20 @@
 // Projects gallery, one group per site. Each photo is [file, caption].
 // Every photo has two files in the site's folder: <file>.webp (up to 1600px, shown
 // when enlarged) and <file>-s.webp (up to 720px, shown in the gallery).
+// "role" is the line under the project's name; "text" is an optional description.
+// A project with an empty "photos" list shows its text only.
+const BOTON = 'ניהול הפרויקט: יוני הלר, עם חברת א. בוטון עבודות עפר, כבישים ופיתוח בע"מ';
 const sites = [
-  { name: "מבוא מודיעים", folder: "images/mevo-modiim/",
+  { name: 'גני קק"ל, גני מודיעין', folder: "images/ganei-modiin/",
+    role: 'ניהול הביצוע: יוני הלר, עם חברת טלרן בע"מ',
+    text: 'פרויקט בהיקף של כ-2.1 מיליון ₪ (ללא מע"מ). ניהול קבלני משנה וספקים, והתנהלות מול המזמין והפיקוח.',
+    photos: [] },
+  { name: "מבוא מודיעים", folder: "images/mevo-modiim/", role: BOTON,
     photos: [
       ["mevo-modiim-2", "מתחם מגודר עם משטח בטון ושער"],
       ["mevo-modiim-6", "מהשטח, בזמן עבודות אספלט"]
     ] },
-  { name: "מבשרת ציון", folder: "images/mevaseret-zion/",
+  { name: "מבשרת ציון", folder: "images/mevaseret-zion/", role: BOTON,
     photos: [
       ["mevaseret-zion-7", "סלילת אספלט בעבודת לילה"],
       ["mevaseret-zion-3", "מגרש ספורט, שבילים ומדרגות"],
@@ -16,18 +23,19 @@ const sites = [
       ["mevaseret-zion-4", "שביל, גידור ותאורה"],
       ["mevaseret-zion-2", "מדרכה מרוצפת וגדרות"]
     ] },
-  { name: "אפרת", folder: "images/efrat/",
+  { name: "אפרת", folder: "images/efrat/", role: BOTON,
     photos: [
       ["efrat-3", "רחוב מרוצף באבן משתלבת"],
       ["efrat-4", "קיר אבן, שתילה וגינון"]
     ] },
   { name: "אופקים", folder: "images/ofakim/",
+    role: 'ניהול הפרויקט: יוני הלר, עם חברת י.ד ברזני בע"מ',
     photos: [
       ["ofakim-4", "טיילת מרוצפת עם ספסלים והצללה"],
       ["ofakim-3", "שביל ריצוף לאורך השטח הציבורי"],
       ["ofakim-2", "פינת ישיבה ליד גן המשחקים"]
     ] },
-  { name: "בית שמש", folder: "images/beit-shemesh/",
+  { name: "בית שמש", folder: "images/beit-shemesh/", role: BOTON,
     photos: [
       ["beit-shemesh-20", "גן משחקים עם מתקנים והצללה"],
       ["beit-shemesh-8", "רחבה מרוצפת, מדרגות וקירות אבן"],
@@ -65,7 +73,15 @@ sites.forEach(site => {
     fig.append(open, cap);
     grid.appendChild(fig);
   });
-  block.append(title, grid);
+  block.append(title);
+  [["site-role", site.role], ["site-text", site.text]].forEach(([cls, text]) => {
+    if (!text) return;
+    const p = document.createElement("p");
+    p.className = cls;
+    p.textContent = text;
+    block.append(p);
+  });
+  if (site.photos.length) block.append(grid);
   gallery.appendChild(block);
 });
 
